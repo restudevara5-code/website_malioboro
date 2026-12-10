@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JogjaGuide - Malioboro Tourism</title>
+  <link rel="stylesheet" href="style.css?v=6">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <nav>
+    <div class="logo">JogjaGuide.Web</div>
+    
+    <!-- TAMBAHAN 1: Tombol garis tiga -->
+    <button class="menu-toggle" onclick="toggleMenu()" aria-label="Buka Menu">&#9776;</button>
+    
+    <!-- TAMBAHAN 2: Tambah id="navMenu" pada ul -->
+    <ul id="navMenu">
+      <li><a href="#" class="nav-link active" onclick="switchPage('home', this); return false;">Home</a></li>
+      <li><a href="#" class="nav-link" onclick="switchPage('denah', this); return false;">Denah</a></li>
+      <li><a href="#" class="nav-link" onclick="switchPage('wisata', this); return false;">Wisata</a></li>
+      <li><a href="#" class="nav-link" onclick="switchPage('kuliner', this); return false;">Kuliner &amp; Oleh-oleh</a></li>
+      <li><a href="#" class="nav-link" onclick="switchPage('budaya', this); return false;">Atraksi Budaya</a></li>
+      <li><a href="#" class="nav-link" onclick="switchPage('testimoni', this); return false;">Testimoni</a></li>
+      <li><a href="#" class="nav-link" onclick="switchPage('hubungi', this); return false;">Hubungi Kami</a></li>
+      <li><a href="#" class="nav-link" onclick="switchPage('sitemap', this); return false;">Sitemap</a></li>
+    </ul>
+  </nav>
+
+  <!-- TAMBAHAN 3: Latar gelap transparan di bawah </nav> -->
+  <div class="nav-overlay" id="navOverlay" onclick="toggleMenu()"></div>
+  </nav>
+
+  <!-- 1. HOME -->
+  <div id="page-home" class="page-section active-page">
+    <header>
+      <h1>Pesona Kota Malioboro</h1>
+      <p>Jantung kultural dan nadi utama pariwisata Kota Yogyakarta. Temukan keajaiban sejarah, kuliner, dan budaya di sini.</p>
+    </header>
+
+    <div class="container">
+      <div class="sejarah-box">
+        <h2>Sejarah Singkat &amp; Asal-Usul Malioboro</h2>
+        <div class="sejarah-content">
+          <p>Jalan Malioboro pertama kali didirikan pada tahun 1756 seiring dengan berdirinya Keraton Yogyakarta. Nama Malioboro sendiri diduga berasal dari bahasa Sansekerta <i>Malyabhara</i> yang berarti "berhiaskan karangan bunga".</p>
+          <p>Secara filosofis, Malioboro merupakan bagian dari Garis Sumbu Filosofis Yogyakarta yang menghubungkan Gunung Merapi, Tugu Yogyakarta, Keraton Yogyakarta, dan Laut Selatan. Kawasan ini telah berkembang dari jalan protokol kerajaan menjadi pusat perdagangan, seni, dan destinasi wisata budaya ikonik Indonesia.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. DENAH -->
+  <div id="page-denah" class="page-section">
+    <div class="container">
+      <h2>Denah &amp; Pembagian Zona Malioboro</h2>
+
+      <div class="map-container" style="margin-bottom: 25px;">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3952.937222137688!2d110.36323637500518!3d-7.79646399222378!2m2!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e7a578bf28546c5%3A0x3ea48521a5ebd133!2sJl.%20Malioboro%2C%20Sosromenduran%2C%20Gedong%20Tengen%2C%20Kota%20Yogyakarta%2C%20Daerah%20Istimewa%20Yogyakarta!5e0!3m2!1sid!2sid!4v1710000000000!5m2!1sid!2sid"
+          width="100%" height="350"
+          style="border:0; border-radius: 16px; box-shadow: 0 4px 15px rgba(216,140,154,0.15);"
+          allowfullscreen loading="lazy"></iframe>
+      </div>
+
+      <div class="zona-box">
+        <div class="zona-list">
+          <div class="zona-item" onclick="bukaZona('utara')">
+            <span class="badge-arah utara">⬆ Arah Utara (Mulai)</span>
+            <h3>1. Zona Utara (Stasiun hingga Tugu)</h3>
+            <p>Pintu masuk utama Malioboro, berdekatan dengan Stasiun Tugu Yogyakarta dan pusat penginapan wisatawan.</p>
+            <small style="color: var(--primary-dark); font-weight: 600;">Klik untuk detail ➔</small>
+          </div>
+
+          <div class="arrow-divider">➔</div>
+
+          <div class="zona-item" onclick="bukaZona('tengah')">
+            <span class="badge-arah tengah">⬇ Jalur Utama Pedestrian</span>
+            <h3>2. Zona Tengah (Pedestrian &amp; Pertokoan)</h3>
+            <p>Pusat perbelanjaan pakaian, batik, souvenir kriya, pertunjukan musik jalanan, dan area pejalan kaki.</p>
+            <small style="color: var(--primary-dark); font-weight: 600;">Klik untuk detail ➔</small>
+          </div>
+
+          <div class="arrow-divider">➔</div>
+
+          <div class="zona-item" onclick="bukaZona('selatan')">
+            <span class="badge-arah selatan">⬇ Arah Selatan (Ujung)</span>
+            <h3>3. Zona Selatan (Titik Nol KM &amp; Benteng)</h3>
+            <p>Kawasan cagar budaya dengan arsitektur kolonial, Benteng Vredeburg, Gedung Agung, dan Titik Nol Kilometer.</p>
+            <small style="color: var(--primary-dark); font-weight: 600;">Klik untuk detail ➔</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HALAMAN DETAIL ZONA -->
+  <div id="page-zona-detail" class="page-section">
+    <div class="container">
+      <a href="#" class="btn-kembali" onclick="pindahKeMenu('denah'); return false;">&larr; Kembali ke Denah</a>
+      <div class="detail-kuliner">
+        <div class="detail-teks">
+          <h2 id="zonaJudul"></h2>
+          <p id="zonaDeskripsi"></p>
+          <h3>Batas Wilayah</h3>
+          <p id="zonaBatas"></p>
+          <h3>Titik Penting &amp; Aktivitas</h3>
+          <ul id="zonaDaftar"></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<!-- 3. WISATA (MODEL GESER ALA STORY) -->
+  <div id="page-wisata" class="page-section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Rekomendasi Destinasi Wisata Populer</h2>
+        <span class="hint-geser">Geser kartu ke samping ➔</span>
+      </div>
+
+      <div class="story-slider">
+        <div class="story-card">
+          <img src="benteng vredebug.webp" alt="Benteng Vredeburg" class="foto-wisata" onerror="this.onerror=null;this.src='https://placehold.co/600x300/fce4ec/884a55?text=Benteng+Vredeburg'">
+          <div class="card-body">
+            <span class="badge-rekomendasi">Wajib Dikunjungi</span>
+            <h3>Benteng Vredeburg</h3>
+            <p>Benteng peninggalan kolonial Belanda yang kini menjadi museum sejarah perjuangan nasional Indonesia.</p>
+            <div class="detail-info">
+              <p><strong>Jam Buka:</strong> 08.00 - 16.00 WIB</p>
+              <p><strong>Tiket:</strong> Rp 10.000 / orang</p>
+            </div>
+            <a href="https://maps.google.com/?q=Benteng+Vredeburg" target="_blank" class="btn-maps">Lihat di Google Maps</a>
+            <a href="#" class="btn-selengkapnya" style="margin-top: 6px;" onclick="bukaDetailWisata('vredeburg'); return false;">Selengkapnya</a>
+            <div class="map-wrapper">
+              <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3952.934893708942!2d110.36384217500508!3d-7.802029792218118!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e7a578619eb6d95%3A0x6b4465e903f568a8!2sMuseum%20Benteng%20Vredeburg!5e0!3m2!1sid!2sid!4v1700000000000" width="100%" height="180" style="border:0;" allowfullscreen loading="lazy"></iframe>
+            </div>
+          </div>
+        </div>
+
+        <div class="story-card">
+          <img src="titik nol.png" alt="Titik Nol Kilometer Jogja" class="foto-wisata" onerror="this.onerror=null;this.src='https://placehold.co/600x300/fce4ec/884a55?text=Titik+Nol+KM'">
+          <div class="card-body">
+            <span class="badge-rekomendasi">Spot Foto / Ikonik</span>
+            <h3>Titik Nol Kilometer Jogja</h3>
+            <p>Kawasan cagar budaya outdoor tempat berkumpulnya pemuda, seniman, dan wisatawan menikmati suasana malam.</p>
+            <div class="detail-info">
+              <p><strong>Jam Buka:</strong> 24 Jam</p>
+              <p><strong>Tiket:</strong> Gratis</p>
+            </div>
+            <a href="https://maps.google.com/?q=Titik+Nol+KM+Yogyakarta" target="_blank" class="btn-maps">Lihat di Google Maps</a>
+            <a href="#" class="btn-selengkapnya" style="margin-top: 6px;" onclick="bukaDetailWisata('titiknol'); return false;">Selengkapnya</a>
+            <div class="map-wrapper">
+              <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3952.9329762125746!2d110.36294727500511!3d-7.802232992217918!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e7a57863f68d90f%3A0xb3a027961f6be2b!2sTitik%20Nol%20Km%20Yogyakarta!5e0!3m2!1sid!2sid!4v1700000000000" width="100%" height="180" style="border:0;" allowfullscreen loading="lazy"></iframe>
+            </div>
+          </div>
+        </div>
+
+        <div class="story-card">
+          <img src="teras malioboro.avif" alt="Teras Malioboro 1 &amp; 2" class="foto-wisata" onerror="this.onerror=null;this.src='https://placehold.co/600x300/fce4ec/884a55?text=Teras+Malioboro'">
+          <div class="card-body">
+            <span class="badge-rekomendasi">Pusat Belanja &amp; Souvenir</span>
+            <h3>Teras Malioboro 1 &amp; 2</h3>
+            <p>Tempat relokasi resmi ribuan pedagang kaki lima Malioboro yang menjual kaos, batik, souvenir, dan kerajinan.</p>
+            <div class="detail-info">
+              <p><strong>Jam Buka:</strong> 08.00 - 22.00 WIB</p>
+              <p><strong>Tiket:</strong> Gratis</p>
+            </div>
+            <a href="https://maps.google.com/?q=Teras+Malioboro+1" target="_blank" class="btn-maps">Lihat di Google Maps</a>
+            <a href="#" class="btn-selengkapnya" style="margin-top: 6px;" onclick="bukaDetailWisata('teras'); return false;">Selengkapnya</a>
+            <div class="map-wrapper">
+              <iframe src="https://maps.google.com/maps?q=Teras+Malioboro+1&output=embed" width="100%" height="180" style="border:0;" allowfullscreen loading="lazy"></iframe>
+            </div>
+          </div>
+        </div>
+
+        <div class="story-card">
+          <img src="pasar beringharjo.webp" alt="Pasar Beringharjo" class="foto-wisata" onerror="this.onerror=null;this.src='https://placehold.co/600x300/fce4ec/884a55?text=Pasar+Beringharjo'">
+          <div class="card-body">
+            <span class="badge-rekomendasi">Pasar Tradisional</span>
+            <h3>Pasar Beringharjo</h3>
+            <p>Pasar tertua di Yogyakarta yang menjual berbagai motif batik, bahan rempah, jamu tradisional, dan barang antik.</p>
+            <div class="detail-info">
+              <p><strong>Jam Buka:</strong> 08.00 - 21.00 WIB</p>
+              <p><strong>Tiket:</strong> Gratis</p>
+            </div>
+            <a href="https://maps.google.com/?q=Pasar+Beringharjo" target="_blank" class="btn-maps">Lihat di Google Maps</a>
+            <a href="#" class="btn-selengkapnya" style="margin-top: 6px;" onclick="bukaDetailWisata('beringharjo'); return false;">Selengkapnya</a>
+            <div class="map-wrapper">
+              <iframe src="https://maps.google.com/maps?q=Pasar+Beringharjo&output=embed" width="100%" height="180" style="border:0;" allowfullscreen loading="lazy"></iframe>
+            </div>
+          </div>
+        </div>
+
+        <div class="story-card">
+          <img src="tugu jogja.webp" alt="Tugu Jogja" class="foto-wisata" onerror="this.onerror=null;this.src='https://placehold.co/600x300/fce4ec/884a55?text=Tugu+Jogja'">
+          <div class="card-body">
+            <span class="badge-rekomendasi">Ikon Kota / Spot Foto</span>
+            <h3>Tugu Jogja</h3>
+            <p>Monumen ikonik di ujung utara Malioboro yang menjadi penanda sumbu filosofis Yogyakarta sejak tahun 1755.</p>
+            <div class="detail-info">
+              <p><strong>Jam Buka:</strong> 24 Jam</p>
+              <p><strong>Tiket:</strong> Gratis</p>
+            </div>
+            <a href="https://maps.google.com/?q=Tugu+Jogja" target="_blank" class="btn-maps">Lihat di Google Maps</a>
+            <a href="#" class="btn-selengkapnya" style="margin-top: 6px;" onclick="bukaDetailWisata('tugu'); return false;">Selengkapnya</a>
+            <div class="map-wrapper">
+              <iframe src="https://maps.google.com/maps?q=Tugu+Jogja&output=embed" width="100%" height="180" style="border:0;" allowfullscreen loading="lazy"></iframe>
+            </div>
+          </div>
+        </div>
+
+        <div class="story-card">
+          <img src="keraton.jpg" alt="Keraton Yogyakarta" class="foto-wisata" onerror="this.onerror=null;this.src='https://placehold.co/600x300/fce4ec/884a55?text=Keraton+Jogja'">
+          <div class="card-body">
+            <span class="badge-rekomendasi">Wisata Sejarah &amp; Budaya</span>
+            <h3>Keraton Yogyakarta</h3>
+            <p>Istana resmi Kesultanan Yogyakarta dengan museum, arsitektur Jawa, dan pertunjukan seni tradisional.</p>
+            <div class="detail-info">
+              <p><strong>Jam Buka:</strong> Selasa - Minggu, 09.00 - 14.00 WIB</p>
+              <p><strong>Tiket:</strong> Rp 15.000 / dewasa</p>
+            </div>
+            <a href="https://maps.google.com/?q=Keraton+Yogyakarta" target="_blank" class="btn-maps">Lihat di Google Maps</a>
+            <a href="#" class="btn-selengkapnya" style="margin-top: 6px;" onclick="bukaDetailWisata('keraton'); return false;">Selengkapnya</a>
+            <div class="map-wrapper">
+              <iframe src="https://maps.google.com/maps?q=Keraton+Yogyakarta&output=embed" width="100%" height="180" style="border:0;" allowfullscreen loading="lazy"></iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HALAMAN DETAIL WISATA -->
+  <div id="page-wisata-detail" class="page-section">
+    <div class="container">
+      <a href="#" class="btn-kembali" onclick="tutupDetailWisata(); return false;">&larr; Kembali ke Daftar Wisata</a>
+      <div class="detail-kuliner">
+        <img id="wisataFoto" src="" alt="" class="detail-foto">
+        <div class="detail-teks">
+          <h2 id="wisataNama"></h2>
+          <p id="wisataDeskripsi"></p>
+
+          <h3>Sejarah Awal</h3>
+          <p id="wisataSejarah"></p>
+
+          <h3>Ada Apa Saja di Sana?</h3>
+          <ul id="wisataIsi"></ul>
+
+          <h3>Harga Tiket Masuk (HTM)</h3>
+          <p id="wisataHtm"></p>
+
+          <h3>Jam Buka &amp; Hari Libur</h3>
+          <p id="wisataJam"></p>
+
+          <h3>Lokasi &amp; Fasilitas</h3>
+          <p id="wisataLokasi"></p>
+          <p id="wisataFasilitas"></p>
+
+          <p><a id="wisataMaps" href="#" target="_blank" class="btn-maps">Lihat di Google Maps</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. KULINER & OLEH-OLEH (MODEL GESER ALA STORY) -->
+  <div id="page-kuliner" class="page-section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Rekomendasi Kuliner &amp; Oleh-Oleh Khas</h2>
+        <span class="hint-geser">Geser kartu ke samping ➔</span>
+      </div>
+
+      <div class="story-slider">
+        <div class="story-card kuliner-card">
+          <img src="gudeg yu djum.jpg" alt="Gudeg Yu Djum" class="foto-kuliner-card" onerror="this.onerror=null;this.src='https://placehold.co/400x260/fce4ec/884a55?text=Gudeg+Yu+Djum'">
+          <div class="card-body">
+            <span class="badge-rekomendasi">Rp 20.000 - Rp 50.000</span>
+            <h3>Gudeg Yu Djum</h3>
+            <p>Gudeg kering khas Jogja dengan rasa manis gurih dan sambal krecek pedas nikmat.</p>
+            <p class="lokasi-tag">📍 Area Dagen / Jl. Wijilan</p>
+            <a href="#" class="btn-selengkapnya" onclick="bukaDetail('gudeg'); return false;">Selengkapnya</a>
+          </div>
+        </div>
+
+        <div class="story-card kuliner-card">
+          <img src="lumpia samijaya.webp" alt="Lumpia Samijaya" class="foto-kuliner-card" onerror="this.onerror=null;this.src='https://placehold.co/400x260/fce4ec/884a55?text=Lumpia+Samijaya'">
+          <div class="card-body">
+            <span class="badge-rekomendasi">Rp 6.000 - Rp 8.000 / pcs</span>
+            <h3>Lumpia Samijaya</h3>
+            <p>Lumpia legendaris khas Malioboro dengan isian bengkoang, ayam, dan telur puyuh.</p>
+            <p class="lokasi-tag">📍 Depan Hotel Mutiara</p>
+            <a href="#" class="btn-selengkapnya" onclick="bukaDetail('lumpia'); return false;">Selengkapnya</a>
+          </div>
+        </div>
+
+        <div class="story-card kuliner-card">
+          <img src="bakpia pathok.jpg" alt="Bakpia Pathok 25" class="foto-kuliner-card" onerror="this.onerror=null;this.src='https://placehold.co/400x260/fce4ec/884a55?text=Bakpia+Pathok+25'">
+          <div class="card-body">
+            <span class="badge-rekomendasi">Rp 35.000 - Rp 50.000 / box</span>
+            <h3>Bakpia Pathok 25</h3>
+            <p>Oleh-oleh khas Jogja dengan isian kacang hijau, cokelat, keju, dan kumbu renyah.</p>
+            <p class="lokasi-tag">📍 Kawasan Pathok / Malioboro</p>
+            <a href="#" class="btn-selengkapnya" onclick="bukaDetail('bakpia'); return false;">Selengkapnya</a>
+          </div>
+        </div>
+
+        <div class="story-card kuliner-card">
+          <img src="sate.jpeg" alt="Sate Klatak Pak Bari" class="foto-kuliner-card" onerror="this.onerror=null;this.src='https://placehold.co/400x260/fce4ec/884a55?text=Sate+Klatak'">
+          <div class="card-body">
+            <span class="badge-rekomendasi">Rp 25.000 - Rp 40.000</span>
+            <h3>Sate Klatak Pak Bari</h3>
+            <p>Sate kambing muda khas yang dipanggang menggunakan tusuk jeruji besi sepeda.</p>
+            <p class="lokasi-tag">📍 Pasar Wonokromo</p>
+            <a href="#" class="btn-selengkapnya" onclick="bukaDetail('klatak'); return false;">Selengkapnya</a>
+          </div>
+        </div>
+
+        <div class="story-card kuliner-card">
+          <img src="lik man.jpg" alt="Kopi Joss Lik Man" class="foto-kuliner-card" onerror="this.onerror=null;this.src='https://placehold.co/400x260/fce4ec/884a55?text=Kopi+Joss'">
+          <div class="card-body">
+            <span class="badge-rekomendasi">Rp 5.000 - Rp 12.000</span>
+            <h3>Kopi Joss Lik Man</h3>
+            <p>Sajian kopi hitam khas Jogja yang dicelupi arang panas membara.</p>
+            <p class="lokasi-tag">📍 Utara Stasiun Tugu</p>
+            <a href="#" class="btn-selengkapnya" onclick="bukaDetail('joss'); return false;">Selengkapnya</a>
+          </div>
+        </div>
+
+        <div class="story-card kuliner-card">
+          <img src="coklat monggo.jpg" alt="Coklat Monggo" class="foto-kuliner-card" onerror="this.onerror=null;this.src='https://placehold.co/400x260/fce4ec/884a55?text=Coklat+Monggo'">
+          <div class="card-body">
+            <span class="badge-rekomendasi">Rp 15.000 - Rp 200.000</span>
+            <h3>Coklat Monggo</h3>
+            <p>Cokelat premium khas Jogja dengan varian rasa unik seperti jahe, kopi, dan cabai.</p>
+            <p class="lokasi-tag">📍 Tirtodipuran / Kasihan</p>
+            <a href="#" class="btn-selengkapnya" onclick="bukaDetail('coklat'); return false;">Selengkapnya</a>
+          </div>
+        </div>
+
+        <div class="story-card kuliner-card">
+          <img src="bakpia kukus tugu.webp" alt="Bakpia Kukus Tugu Jogja" class="foto-kuliner-card" onerror="this.onerror=null;this.src='https://placehold.co/400x260/fce4ec/884a55?text=Bakpia+Kukus'">
+          <div class="card-body">
+            <span class="badge-rekomendasi">Rp 20.000 - Rp 25.000 / box</span>
+            <h3>Bakpia Kukus Tugu Jogja</h3>
+            <p>Bakpia yang dikukus dengan tekstur lembut di mulut dan banyak pilihan isian.</p>
+            <p class="lokasi-tag">📍 Jl. Kaliurang Km 5,5</p>
+            <a href="#" class="btn-selengkapnya" onclick="bukaDetail('kukus'); return false;">Selengkapnya</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HALAMAN DETAIL KULINER -->
+  <div id="page-kuliner-detail" class="page-section">
+    <div class="container">
+      <a href="#" class="btn-kembali" onclick="tutupDetail(); return false;">&larr; Kembali ke Daftar Kuliner</a>
+      <div class="detail-kuliner">
+        <img id="detailFoto" src="" alt="" class="detail-foto">
+        <div class="detail-teks">
+          <h2 id="detailNama"></h2>
+          <p id="detailDeskripsi"></p>
+
+          <h3>Ciri Khas</h3>
+          <ul id="detailCiri"></ul>
+
+          <h3>Harga &amp; Pasaran</h3>
+          <p id="detailHarga"></p>
+          <p id="detailPasaran"></p>
+
+          <h3>Jam Buka</h3>
+          <p id="detailJam"></p>
+
+          <h3>Lokasi</h3>
+          <p id="detailLokasi"></p>
+
+          <h3>Sumber / Toko Asli</h3>
+          <p><a id="detailSumber" href="#" target="_blank" class="btn-maps"></a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. ATRAKSI BUDAYA -->
+  <div id="page-budaya" class="page-section">
+    <div class="container">
+      <h2>Atraksi Seni &amp; Budaya Khas</h2>
+      <div class="multimedia-box">
+        <p>Simak dokumentasi seni pertunjukan street music dan alunan alat musik tradisional Gamelan Jawa di sepanjang kawasan pedestrian Malioboro.</p>
+
+        <!-- Baris 1: 2 Video Sejajar (file video sendiri) -->
+        <div class="video-grid">
+          <video controls preload="metadata" title="10 Tempat Wisata Jogja Dekat Malioboro"
+            style="width:100%; aspect-ratio:16/9; border-radius:12px; background:#000;">
+            <source src="https://github.com/restudevara5-code/website_malioboro/releases/download/v1.0/wisata-malioboro.mp4" type="video/mp4">
+            Browser Anda tidak mendukung pemutar video.
+          </video>
+
+          <video controls preload="metadata" title="Suasana di Malioboro"
+            style="width:100%; aspect-ratio:16/9; border-radius:12px; background:#000;">
+            <source src="https://github.com/restudevara5-code/website_malioboro/releases/download/v1.0/suasana-malioboro.mp4" type="video/mp4">
+            Browser Anda tidak mendukung pemutar video.
+          </video>
+        </div>
+
+        <!-- Baris 2: Audio di Bawah Video -->
+        <div class="audio-box">
+          <p><strong>🎵 Alunan Musik Tradisional Angklung Malioboro</strong></p>
+          <audio controls>
+            <source src="https://github.com/restudevara5-code/website_malioboro/releases/download/v1.0/audio-angklung.mp3" type="audio/mpeg">
+            Browser Anda tidak mendukung pemutar audio.
+          </audio>
+        </div>
+
+        <!-- Baris 3: Link Internal -->
+        <div class="info-internal">
+          <p>Tertarik menyaksikan langsung pertunjukan seni di atas? Cek lokasi panggung jalanannya di <a href="#page-denah" onclick="pindahKeMenu('denah'); return false;">Denah Malioboro</a> atau lihat jadwal wisata sekitar di <a href="#page-wisata" onclick="pindahKeMenu('wisata'); return false;">Rekomendasi Wisata</a>.</p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. TESTIMONI -->
+  <div id="page-testimoni" class="page-section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Ulasan &amp; Testimoni Pengunjung</h2>
+        <span class="hint-geser">Geser ulasan ➔</span>
+      </div>
+
+      <div class="testimoni-box">
+        <!-- Daftar komentar model geser samping -->
+        <div class="story-slider comment-slider" id="commentList">
+          <div class="comment-card">
+            <h4>Ahmad Rizky</h4>
+            <span class="comment-date">Diposting: 2 hari lalu</span>
+            <p>"Suasana Malioboro malam hari selalu berhasil bikin rindu. Tempat pedestrian makin bersih dan nyaman!"</p>
+          </div>
+          <div class="comment-card">
+            <h4>Siti Nurhaliza</h4>
+            <span class="comment-date">Diposting: 5 hari lalu</span>
+            <p>"Kuliner Lumpia Samijaya di depan hotel Mutiara wajib dibeli kalau ke Jogja!"</p>
+          </div>
+        </div>
+
+        <!-- Form tambah ulasan -->
+        <div class="add-comment-form">
+          <h3>Tulis Ulasan Anda</h3>
+          <form id="commentForm">
+            <div class="form-group">
+              <label for="reviewerName">Nama Anda:</label>
+              <input type="text" id="reviewerName" placeholder="Masukkan nama Anda..." required>
+            </div>
+            <div class="form-group">
+              <label for="reviewerText">Pengalaman / Ulasan:</label>
+              <textarea id="reviewerText" rows="4" placeholder="Bagikan pengalaman wisata Anda di Malioboro..." required></textarea>
+            </div>
+            <button type="submit">Kirim Testimoni</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7. HUBUNGI KAMI -->
+  <div id="page-hubungi" class="page-section">
+    <div class="container">
+      <h2>Hubungi Kami / Layanan Informasi</h2>
+      <div class="contact-box">
+        <form id="touristForm">
+          <div class="form-group">
+            <label for="nama">Nama Lengkap:</label>
+            <input type="text" id="nama" placeholder="Masukkan nama lengkap" required>
+          </div>
+          <div class="form-group">
+            <label for="email">Alamat Email:</label>
+            <input type="email" id="email" placeholder="contoh@email.com" required>
+          </div>
+          <div class="form-group">
+            <label for="pesan">Pesan / Pertanyaan Panduan Wisata:</label>
+            <textarea id="pesan" rows="4" placeholder="Tanyakan seputar jadwal, tour guide, dll..." required></textarea>
+          </div>
+          <button type="submit" class="btn-kirim">Kirim Pesan</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+<!-- Kotak Pemberitahuan Tengah Layar -->
+<div id="customNotif" class="custom-modal-overlay" onclick="if(event.target === this) tutupNotifikasi()">
+  <div class="custom-modal-box">
+    <p id="customNotifText"></p>
+    <button type="button" class="custom-modal-btn" onclick="tutupNotifikasi()">OK</button>
+  </div>
+</div>
+
+  <!-- 8. SITEMAP -->
+  <div id="page-sitemap" class="page-section">
+    <div class="container">
+      <h2>Sitemap JogjaGuide.Web</h2>
+      <div class="sitemap-box">
+        <p class="sitemap-intro">Halaman ini berisi peta seluruh isi website JogjaGuide.Web. Klik salah satu menu di bawah untuk langsung menuju halamannya.</p>
+
+        <ul class="sitemap-tree">
+          <li>
+            <a href="#" onclick="pindahKeMenu('home'); return false;">Home</a>
+            <span class="sitemap-ket">Sejarah singkat dan asal-usul Malioboro</span>
+          </li>
+          <li>
+            <a href="#" onclick="pindahKeMenu('denah'); return false;">Denah</a>
+            <span class="sitemap-ket">Peta lokasi dan pembagian zona Malioboro</span>
+            <ul>
+              <!-- YANG DIGANTI MULAI SINI -->
+              <li><a href="#" onclick="bukaZona('utara'); return false;">Zona Utara (Stasiun hingga Tugu)</a></li>
+              <li><a href="#" onclick="bukaZona('tengah'); return false;">Zona Tengah (Pedestrian &amp; Pertokoan)</a></li>
+              <li><a href="#" onclick="bukaZona('selatan'); return false;">Zona Selatan (Titik Nol KM &amp; Benteng)</a></li>
+              <!-- SAMPAI SINI -->
+            </ul>
+          </li>
+          <li>
+            <a href="#" onclick="pindahKeMenu('wisata'); return false;">Wisata</a>
+            <span class="sitemap-ket">Rekomendasi destinasi wisata populer</span>
+            <ul>
+              <!-- DAN YANG INI MULAI SINI -->
+              <li><a href="#" onclick="bukaDetailWisata('vredeburg'); return false;">Benteng Vredeburg</a></li>
+              <li><a href="#" onclick="bukaDetailWisata('titiknol'); return false;">Titik Nol Kilometer Jogja</a></li>
+              <li><a href="#" onclick="bukaDetailWisata('teras'); return false;">Teras Malioboro 1 &amp; 2</a></li>
+              <li><a href="#" onclick="bukaDetailWisata('beringharjo'); return false;">Pasar Beringharjo</a></li>
+              <li><a href="#" onclick="bukaDetailWisata('tugu'); return false;">Tugu Jogja</a></li>
+              <li><a href="#" onclick="bukaDetailWisata('keraton'); return false;">Keraton Yogyakarta</a></li>
+              <!-- SAMPAI SINI -->
+            </ul>
+          </li>
+          <li>
+            <a href="#" onclick="pindahKeMenu('kuliner'); return false;">Kuliner &amp; Oleh-oleh</a>
+            <span class="sitemap-ket">Rekomendasi kuliner dan oleh-oleh khas Jogja</span>
+            <ul>
+              <li><a href="#" onclick="bukaDetail('gudeg'); return false;">Gudeg Yu Djum</a></li>
+              <li><a href="#" onclick="bukaDetail('lumpia'); return false;">Lumpia Samijaya</a></li>
+              <li><a href="#" onclick="bukaDetail('bakpia'); return false;">Bakpia Pathok 25</a></li>
+              <li><a href="#" onclick="bukaDetail('klatak'); return false;">Sate Klatak Pak Bari</a></li>
+              <li><a href="#" onclick="bukaDetail('joss'); return false;">Kopi Joss Lik Man</a></li>
+              <li><a href="#" onclick="bukaDetail('coklat'); return false;">Coklat Monggo</a></li>
+              <li><a href="#" onclick="bukaDetail('kukus'); return false;">Bakpia Kukus Tugu Jogja</a></li>
+            </ul>
+          </li>
+          <li>
+            <a href="#" onclick="pindahKeMenu('budaya'); return false;">Atraksi Budaya</a>
+            <span class="sitemap-ket">Video suasana Malioboro dan audio musik tradisional</span>
+          </li>
+          <li>
+            <a href="#" onclick="pindahKeMenu('testimoni'); return false;">Testimoni</a>
+            <span class="sitemap-ket">Ulasan pengunjung dan form tulis ulasan</span>
+          </li>
+          <li>
+            <a href="#" onclick="pindahKeMenu('hubungi'); return false;">Hubungi Kami</a>
+            <span class="sitemap-ket">Form pertanyaan yang dikirim lewat WhatsApp</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; 2026 JogjaGuide Web - Destinasi Wisata Malioboro. Hak Cipta Dilindungi.</p>
+    <p class="footer-link"><a href="#" onclick="pindahKeMenu('sitemap'); return false;">Lihat Sitemap</a></p>
+  </footer>
+
+  <script src="script.js?v=9"></script>
+</body>
+</html>

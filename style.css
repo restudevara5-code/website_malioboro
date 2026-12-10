@@ -1,0 +1,818 @@
+/* --- WARNA TEMA PINK & PUTIH PASTEL --- */
+:root {
+    --primary-color: #d88c9a;    /* Rose Pink Pastel */
+    --primary-dark: #b56576;     /* Dusty Pink untuk hover */
+    --accent-pastel: #fce4ec;    /* Soft Pink Pastel */
+    --bg-pastel: #fff8fa;        /* Putih Semu Pink Lembut */
+    --text-dark: #4a3b40;        /* Cokelat Tua Lembut */
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+/* Font cantik & bold untuk Logo JogjaGuide.Web dan Judul Utama Hero */
+.logo,
+.hero h1,
+.hero-content h1,
+h1 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+/* Samakan font cantik & bold untuk Logo, Hero (h1), dan Judul Tiap Halaman (h2) */
+.logo,
+.hero h1,
+.hero-content h1,
+h1,
+h2 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+}
+
+body {
+    background-color: var(--bg-pastel);
+    color: var(--text-dark);
+    line-height: 1.7;
+}
+
+/* Navigasi */
+nav {
+    background-color: #ffffff;
+    padding: 1rem 2rem;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 3px solid var(--accent-pastel);
+    box-shadow: 0 2px 10px rgba(216, 140, 154, 0.12);
+}
+
+nav .logo {
+    color: var(--primary-dark);
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 0.4rem;
+}
+
+nav ul li a {
+    color: var(--text-dark);
+    text-decoration: none;
+    padding: 0.5rem 0.9rem;
+    border-radius: 20px;
+    transition: all 0.35s ease;
+    font-size: 0.95rem;
+}
+
+nav ul li a:hover,
+nav ul li a.active {
+    background-color: var(--primary-color);
+    color: #ffffff;
+    font-weight: 600;
+}
+
+/* Tombol Hamburger (Sembunyi di Laptop) */
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 1.7rem;
+    color: var(--primary-dark);
+    cursor: pointer;
+    line-height: 1;
+}
+
+.nav-overlay {
+    display: none;
+}
+
+/* --- ANIMASI HALAMAN & TEKS SANTAI --- */
+.page-section {
+    display: none;
+}
+
+.page-section.active-page {
+    display: block;
+    animation: munculSantai 0.7s ease;
+}
+
+@keyframes munculSantai {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Header Utama / Hero */
+header {
+    background: linear-gradient(rgba(90, 50, 62, 0.48), rgba(90, 50, 62, 0.55)),
+                url('https://images.unsplash.com/photo-1596402184320-417e7178b2cd?auto=format&fit=crop&w=1200&q=80') no-repeat center center/cover;
+    height: 52vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: #ffffff;
+    padding: 0 1.5rem;
+}
+
+header h1 {
+    font-size: 2.8rem;
+    margin-bottom: 1.2rem;
+    text-shadow: 1px 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+header p {
+    max-width: 700px;
+    font-size: 1.1rem;
+}
+
+/* Wadah Utama - Jarak Lega */
+.container {
+    max-width: 1120px;
+    margin: 3rem auto;
+    padding: 0 1.5rem;
+    min-height: 60vh;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-bottom: 1.8rem;
+}
+
+h2 {
+    border-bottom: 3px solid var(--primary-color);
+    display: inline-block;
+    margin-bottom: 2rem;
+    padding-bottom: 0.4rem;
+    color: var(--primary-dark);
+}
+
+.hint-geser {
+    background-color: var(--accent-pastel);
+    color: var(--primary-dark);
+    padding: 0.4rem 1rem;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+/* Sejarah Box */
+.sejarah-box {
+    background: #ffffff;
+    padding: 2.4rem;
+    border-radius: 18px;
+    box-shadow: 0 6px 20px rgba(216, 140, 154, 0.12);
+    border: 1px solid var(--accent-pastel);
+}
+
+.sejarah-content p {
+    margin-bottom: 1.4rem;
+    text-align: justify;
+    line-height: 1.8;
+    font-size: 1.05rem;
+}
+
+/* Zona Box & Kartu Zona */
+.zona-box {
+    background: #ffffff;
+    padding: 2.2rem;
+    border-radius: 18px;
+    box-shadow: 0 6px 20px rgba(216, 140, 154, 0.12);
+}
+
+.zona-list {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.2rem;
+}
+
+.zona-item {
+    flex: 1;
+    background: var(--bg-pastel);
+    padding: 1.5rem;
+    border-left: 5px solid var(--primary-color);
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(216, 140, 154, 0.1);
+}
+
+.zona-item h3 {
+    margin-bottom: 0.6rem;
+}
+
+.arrow-divider {
+    font-size: 24px;
+    color: var(--primary-color);
+    font-weight: bold;
+}
+
+.badge-arah {
+    display: inline-block;
+    padding: 4px 12px;
+    font-size: 11px;
+    font-weight: bold;
+    border-radius: 20px;
+    margin-bottom: 12px;
+    color: #ffffff;
+}
+
+.badge-arah.utara { background-color: #d88c9a; }
+.badge-arah.tengah { background-color: #e5989b; }
+.badge-arah.selatan { background-color: #b56576; }
+
+/* --- TAMPILAN KARTU GESER ALA STORY IG --- */
+.story-slider {
+    display: flex;
+    gap: 1.8rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 1.5rem;
+}
+
+.story-slider::-webkit-scrollbar {
+    height: 8px;
+}
+
+.story-slider::-webkit-scrollbar-track {
+    background: var(--accent-pastel);
+    border-radius: 10px;
+}
+
+.story-slider::-webkit-scrollbar-thumb {
+    background: var(--primary-color);
+    border-radius: 10px;
+}
+
+.story-card {
+    flex: 0 0 330px;
+    scroll-snap-align: start;
+    background: #ffffff;
+    border-radius: 18px;
+    overflow: hidden;
+    border: 1px solid var(--accent-pastel);
+    box-shadow: 0 6px 18px rgba(216, 140, 154, 0.14);
+    transition: transform 0.3s ease;
+}
+
+.story-card:hover {
+    transform: translateY(-4px);
+}
+
+.kuliner-card {
+    flex: 0 0 290px;
+}
+
+.foto-wisata {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    display: block;
+}
+
+.foto-kuliner-card {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    display: block;
+}
+
+.card-body {
+    padding: 1.6rem;
+}
+
+.card-body h3 {
+    margin-bottom: 0.7rem;
+    color: var(--primary-dark);
+}
+
+.lokasi-tag {
+    font-size: 0.85rem;
+    color: #7d666d;
+    margin: 1rem 0 1.2rem;
+}
+
+.badge-rekomendasi {
+    background-color: var(--accent-pastel);
+    color: var(--primary-dark);
+    padding: 0.3rem 0.8rem;
+    font-size: 0.8rem;
+    font-weight: bold;
+    border-radius: 20px;
+    display: inline-block;
+    margin-bottom: 0.8rem;
+}
+
+.detail-info {
+    background: var(--bg-pastel);
+    padding: 0.9rem;
+    border-radius: 10px;
+    margin: 1rem 0;
+    font-size: 0.9rem;
+    border: 1px solid var(--accent-pastel);
+}
+
+/* Tombol-Tombol */
+.btn-maps,
+.btn-selengkapnya,
+.btn-kembali {
+    display: inline-block;
+    background-color: var(--primary-color);
+    color: #ffffff;
+    text-decoration: none;
+    padding: 0.55rem 1.2rem;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.btn-maps:hover,
+.btn-selengkapnya:hover,
+.btn-kembali:hover {
+    background-color: var(--primary-dark);
+}
+
+.btn-kembali {
+    margin-bottom: 1.8rem;
+}
+
+.map-wrapper {
+    margin-top: 1rem;
+    height: 180px;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+/* Halaman Detail Kuliner */
+.detail-kuliner {
+    display: flex;
+    gap: 2.2rem;
+    background: #ffffff;
+    padding: 2.2rem;
+    border-radius: 18px;
+    box-shadow: 0 6px 20px rgba(216, 140, 154, 0.12);
+    border: 1px solid var(--accent-pastel);
+}
+
+.detail-foto {
+    width: 360px;
+    height: 270px;
+    align-self: flex-start;
+    object-fit: cover;
+    border-radius: 14px;
+}
+
+.detail-teks {
+    flex: 1;
+}
+
+.detail-teks p {
+    margin-bottom: 1rem;
+}
+
+.detail-teks h3 {
+    color: var(--primary-dark);
+    margin: 1.5rem 0 0.5rem;
+}
+
+.detail-teks ul {
+    padding-left: 1.2rem;
+}
+
+.detail-teks li {
+    margin-bottom: 0.4rem;
+}
+
+/* --- ATRAKSI BUDAYA: 2 VIDEO & AUDIO BERJARAK RAPI --- */
+.multimedia-box {
+    background: #ffffff;
+    padding: 2.5rem;
+    border-radius: 18px;
+    box-shadow: 0 6px 20px rgba(216, 140, 154, 0.12);
+    text-align: center;
+}
+
+.multimedia-box > p {
+    margin-bottom: 2rem;
+    line-height: 1.8;
+}
+
+.video-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+    margin-bottom: 2.2rem;
+}
+
+.video-grid video {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    border-radius: 14px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.video-grid iframe {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    height: auto;
+    border: 0;
+    border-radius: 14px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.audio-box {
+    margin-bottom: 2.2rem;
+    padding: 1.5rem;
+    background-color: var(--bg-pastel);
+    border: 1px solid var(--accent-pastel);
+    border-radius: 14px;
+}
+
+.audio-box p {
+    margin-bottom: 0.8rem;
+    color: var(--primary-dark);
+    font-size: 1rem;
+}
+
+.audio-box audio {
+    width: 100%;
+    max-width: 500px;
+}
+
+.info-internal {
+    padding: 1.3rem 1.6rem;
+    background-color: var(--bg-pastel);
+    border-left: 4px solid var(--primary-color);
+    border-radius: 12px;
+    text-align: left;
+    line-height: 1.8;
+}
+
+.info-internal a {
+    color: var(--primary-dark);
+    font-weight: bold;
+}
+
+/* Testimoni */
+.testimoni-box {
+    background: #ffffff;
+    padding: 2.4rem;
+    border-radius: 18px;
+    box-shadow: 0 6px 20px rgba(216, 140, 154, 0.12);
+}
+
+.comment-slider {
+    margin-bottom: 2rem;
+}
+
+.comment-card {
+    flex: 0 0 300px;
+    scroll-snap-align: start;
+    background: var(--bg-pastel);
+    padding: 1.4rem;
+    border-radius: 14px;
+    border: 1px solid var(--accent-pastel);
+    border-top: 4px solid var(--primary-color);
+}
+
+.comment-card h4 {
+    color: var(--primary-dark);
+    margin-bottom: 0.2rem;
+}
+
+.comment-date {
+    font-size: 0.75rem;
+    color: #8a737a;
+    display: block;
+    margin-bottom: 0.7rem;
+}
+
+.add-comment-form {
+    border-top: 2px dashed var(--accent-pastel);
+    padding-top: 2rem;
+}
+
+.add-comment-form h3 {
+    margin-bottom: 1.2rem;
+    color: var(--primary-dark);
+}
+
+/* Form Styles */
+form {
+    background: #ffffff;
+    padding: 2rem;
+    border-radius: 16px;
+    box-shadow: 0 4px 15px rgba(216, 140, 154, 0.1);
+}
+
+.form-group {
+    margin-bottom: 1.4rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: var(--primary-dark);
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 0.8rem;
+    border: 1px solid #f2c6d0;
+    border-radius: 10px;
+    background-color: var(--bg-pastel);
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    background-color: #ffffff;
+}
+
+form button,
+.btn-kirim {
+    background-color: var(--primary-color);
+    color: #ffffff;
+    border: none;
+    padding: 0.85rem 1.8rem;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+form button:hover,
+.btn-kirim:hover {
+    background-color: var(--primary-dark);
+}
+
+/* Footer */
+footer {
+    background-color: #ffffff;
+    color: var(--primary-dark);
+    text-align: center;
+    padding: 1.8rem;
+    margin-top: 4rem;
+    border-top: 3px solid var(--accent-pastel);
+    font-weight: 500;
+}
+
+/* Responsif untuk HP */
+@media (max-width: 768px) {
+    nav {
+        flex-direction: row;
+        justify-content: space-between;
+        padding: 0.9rem 1.4rem;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    nav ul {
+        position: fixed;
+        top: 0;
+        right: -270px;
+        width: 250px;
+        height: 100vh;
+        background-color: #ffffff;
+        flex-direction: column;
+        justify-content: flex-start;
+        padding: 4.5rem 1.2rem 2rem;
+        gap: 0.6rem;
+        box-shadow: -4px 0 15px rgba(216, 140, 154, 0.25);
+        transition: right 0.35s ease;
+        z-index: 1002;
+    }
+
+    nav ul.show-menu {
+        right: 0;
+    }
+
+    nav ul li a {
+        display: block;
+        padding: 0.65rem 1rem;
+        border-radius: 12px;
+    }
+
+    .nav-overlay.active {
+        display: block;
+        position: fixed;
+        inset: 0;
+        background: transparent;
+        z-index: 999;
+    }
+
+    .zona-list {
+        flex-direction: column;
+    }
+
+    .arrow-divider {
+        transform: rotate(90deg);
+        margin: 5px 0;
+    }
+
+    .detail-kuliner {
+        flex-direction: column;
+    }
+
+    .detail-foto {
+        width: 100%;
+    }
+
+    .video-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+}
+
+/* --- HALAMAN SITEMAP --- */
+.sitemap-box {
+    background: #ffffff;
+    padding: 2.4rem;
+    border-radius: 18px;
+    box-shadow: 0 6px 20px rgba(216, 140, 154, 0.12);
+    border: 1px solid var(--accent-pastel);
+}
+
+.sitemap-intro {
+    margin-bottom: 1.6rem;
+}
+
+.sitemap-tree,
+.sitemap-tree ul {
+    list-style: none;
+}
+
+.sitemap-tree > li {
+    margin-bottom: 1.2rem;
+    padding: 0.2rem 0 0.2rem 1rem;
+    border-left: 4px solid var(--primary-color);
+}
+
+.sitemap-tree a {
+    color: var(--primary-dark);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.sitemap-tree a:hover {
+    text-decoration: underline;
+}
+
+.sitemap-ket {
+    display: block;
+    font-size: 0.88rem;
+    color: #7d666d;
+}
+
+.sitemap-tree ul {
+    margin: 0.5rem 0 0 1rem;
+    padding-left: 1rem;
+    border-left: 2px dashed var(--accent-pastel);
+}
+
+.sitemap-tree ul li {
+    font-size: 0.95rem;
+    margin-bottom: 0.2rem;
+}
+
+.footer-link {
+    margin-top: 0.4rem;
+    font-size: 0.9rem;
+}
+
+.footer-link a {
+    color: var(--primary-dark);
+}
+/* --- KOTAK PEMBERITAHUAN TENGAH LAYAR --- */
+.custom-modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(74, 59, 64, 0.45);
+    z-index: 9999;
+    justify-content: center;
+    align-items: center;
+    padding: 1.2rem;
+}
+
+.custom-modal-overlay.show {
+    display: flex;
+}
+
+.custom-modal-box {
+    background: #ffffff;
+    border: 2px solid var(--accent-pastel);
+    border-radius: 18px;
+    padding: 1.8rem 1.5rem;
+    max-width: 340px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(181, 101, 118, 0.25);
+    animation: popIn 0.2s ease-out;
+}
+
+.custom-modal-box p {
+    color: var(--text-dark);
+    font-size: 1rem;
+    line-height: 1.6;
+    margin-bottom: 1.3rem;
+}
+
+.custom-modal-btn {
+    background-color: var(--primary-color);
+    color: #ffffff;
+    border: none;
+    border-radius: 25px;
+    padding: 0.6rem 2rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.custom-modal-btn:hover {
+    background-color: var(--primary-dark);
+}
+
+@keyframes popIn {
+    from { transform: scale(0.9); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.zona-item { cursor: pointer; transition: 0.3s; }
+.zona-item:hover { transform: translateY(-4px); }
+
+.zona-item { cursor: pointer; transition: 0.3s; }
+.zona-item:hover { transform: translateY(-4px); }
+
+/* --- KOTAK PEMBERITAHUAN TENGAH LAYAR --- */
+.custom-modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(74, 59, 64, 0.45);
+    z-index: 9999;
+    justify-content: center;
+    align-items: center;
+    padding: 1.2rem;
+}
+
+.custom-modal-overlay.show {
+    display: flex;
+}
+
+.custom-modal-box {
+    background: #ffffff;
+    border: 2px solid var(--accent-pastel);
+    border-radius: 18px;
+    padding: 1.8rem 1.5rem;
+    max-width: 340px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(181, 101, 118, 0.25);
+}
+
+.custom-modal-box p {
+    color: var(--text-dark);
+    font-size: 1rem;
+    line-height: 1.6;
+    margin-bottom: 1.3rem;
+}
+
+.custom-modal-btn {
+    background-color: var(--primary-color);
+    color: #ffffff;
+    border: none;
+    border-radius: 25px;
+    padding: 0.6rem 2rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.custom-modal-btn:hover {
+    background-color: var(--primary-dark);
+}
